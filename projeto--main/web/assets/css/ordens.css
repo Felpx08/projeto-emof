@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@600;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-base:      #141718;
+  --bg-surface:   #1a1d1f;
+  --bg-panel:     #111314;
+  --border:       #2a2e30;
+  --border-soft:  #222628;
+  --accent:       #e8a325;
+  --accent-hover: #f5b535;
+  --text-primary: #f0f2f3;
+  --text-muted:   #556068;
+  --text-dim:     #3a4347;
+  --text-label:   #6a7880;
+
+  --status-pending-bg:     rgba(232, 163, 37, 0.10);
+  --status-pending-border: rgba(232, 163, 37, 0.30);
+  --status-pending-text:   #e8a325;
+
+  --status-progress-bg:     rgba(55, 138, 221, 0.10);
+  --status-progress-border: rgba(55, 138, 221, 0.30);
+  --status-progress-text:   #5aaaf5;
+
+  --status-done-bg:     rgba(30, 180, 100, 0.08);
+  --status-done-border: rgba(30, 180, 100, 0.25);
+  --status-done-text:   #4db87a;
+
+  --status-canceled-bg:     rgba(224, 85, 85, 0.08);
+  --status-canceled-border: rgba(224, 85, 85, 0.25);
+  --status-canceled-text:   #e05555;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Barlow', sans-serif;
+  min-height: 100vh;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Header ──────────────────────────────── */
+.header {
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header h1::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.header a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  border: 0.5px solid var(--border);
+  padding: 7px 16px;
+  border-radius: 4px;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.header a:hover {
+  color: var(--accent);
+  border-color: rgba(232, 163, 37, 0.4);
+  background: rgba(232, 163, 37, 0.05);
+}
+
+/* ── Lista de ordens ─────────────────────── */
+.ordens-list {
+  max-width: 860px;
+  margin: 36px auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Card de ordem ───────────────────────── */
+.ordem-card {
+  background: var(--bg-surface);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 20px;
+  align-items: start;
+  transition: border-color 0.2s, background 0.2s;
+  animation: slideIn 0.3s ease both;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ordem-card:hover {
+  border-color: #3a4044;
+  background: #1d2022;
+}
+
+.ordem-card:nth-child(1) { animation-delay: 0.05s; }
+.ordem-card:nth-child(2) { animation-delay: 0.10s; }
+.ordem-card:nth-child(3) { animation-delay: 0.15s; }
+.ordem-card:nth-child(4) { animation-delay: 0.20s; }
+.ordem-card:nth-child(5) { animation-delay: 0.25s; }
+
+/* Linha superior: cliente + status */
+.ordem-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  grid-column: 1 / -1;
+  margin-bottom: 4px;
+}
+
+.ordem-id {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.ordem-cliente {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Status badge ────────────────────────── */
+.status-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  border: 0.5px solid;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.status-badge.pendente,
+.status-badge.pending {
+  background: var(--status-pending-bg);
+  border-color: var(--status-pending-border);
+  color: var(--status-pending-text);
+}
+
+.status-badge.em-andamento,
+.status-badge.progress,
+.status-badge.em_andamento {
+  background: var(--status-progress-bg);
+  border-color: var(--status-progress-border);
+  color: var(--status-progress-text);
+}
+
+.status-badge.concluida,
+.status-badge.done,
+.status-badge.concluído {
+  background: var(--status-done-bg);
+  border-color: var(--status-done-border);
+  color: var(--status-done-text);
+}
+
+.status-badge.cancelada,
+.status-badge.canceled {
+  background: var(--status-canceled-bg);
+  border-color: var(--status-canceled-border);
+  color: var(--status-canceled-text);
+}
+
+/* ── Detalhes ────────────────────────────── */
+.ordem-detalhes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  grid-column: 1 / -1;
+}
+
+.ordem-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ordem-campo-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-label);
+}
+
+.ordem-campo-valor {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+/* ── Estado vazio ────────────────────────── */
+.ordens-empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-dim);
+}
+
+.ordens-empty-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+.ordens-empty p {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* ── Loading ─────────────────────────────── */
+.ordens-loading {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* ── Responsive ──────────────────────────── */
+@media (max-width: 560px) {
+  .header {
+    padding: 0 16px;
+  }
+
+  .ordens-list {
+    padding: 0 14px;
+    margin: 24px auto;
+  }
+
+  .ordem-card {
+    padding: 16px 18px;
+  }
+
+  .ordem-detalhes {
+    gap: 14px;
+  }
+}

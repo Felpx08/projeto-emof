@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Ordem</title>
+<link rel="stylesheet" href="../web/assets/css/nova-ordem.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Nova Ordem de Produção</h2>
+    <form id="novaOrdemForm">
+      <input type="text" id="cliente" placeholder="Cliente" required>
+      <input type="text" id="produto" placeholder="Produto" required>
+      <input type="number" id="quantidade" placeholder="Quantidade" required>
+      <input type="date" id="prazo" required>
+      <button type="submit">Cadastrar Ordem</button>
+    </form>
+    <p id="message"></p>
+    <a href="home.html">← Voltar</a>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/nova-ordem.js"></script>
+</body>
+</html>

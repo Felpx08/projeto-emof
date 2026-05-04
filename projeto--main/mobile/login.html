@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FactoryTrack - Líder</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Link para o CSS -->
+<link rel="stylesheet" href="../web/assets/css/loginlider.css">
+</head>
+<body>
+  <div class="ft-wrap">
+    <div class="ft-sidebar">
+      <div class="ft-logo">
+        <div class="ft-logo-icon">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <rect x="1" y="5" width="3" height="6" fill="#1a1d1f"/>
+            <rect x="5" y="3" width="3" height="8" fill="#1a1d1f"/>
+            <rect x="9" y="1" width="2" height="10" fill="#1a1d1f"/>
+          </svg>
+        </div>
+        FactoryTrack
+      </div>
+      <div class="ft-nav-item active"><div class="ft-nav-dot"></div>Login</div>
+    </div>
+
+    <div class="ft-main">
+      <div class="ft-card">
+        <div class="ft-badge"><div class="ft-badge-dot"></div>Acesso Restrito</div>
+        <div class="ft-title">Líder de<br>Produção</div>
+        <div class="ft-subtitle">Faça login para continuar</div>
+
+        <div class="ft-status">
+          <div class="ft-status-dot"></div>
+          Sistema operacional
+        </div>
+
+        <form id="loginForm">
+          <div class="ft-field">
+            <label class="ft-label" for="email">Email</label>
+            <input class="ft-input" type="email" id="email" placeholder="seu@email.com" required value="lider@metaltech.com">
+          </div>
+          <div class="ft-field">
+            <label class="ft-label" for="password">Senha</label>
+            <input class="ft-input" type="password" id="password" placeholder="••••••" required value="123456">
+          </div>
+
+          <button class="ft-btn" type="submit">Entrar</button>
+        </form>
+
+        <p id="message"></p>
+
+        <div class="ft-divider">
+          <div class="ft-divider-line"></div>
+          <div class="ft-divider-text">ou</div>
+          <div class="ft-divider-line"></div>
+        </div>
+
+        <div class="ft-footer">
+          <a href="#">Esqueceu a senha?</a> &nbsp;·&nbsp; <a href="#">Suporte TI</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

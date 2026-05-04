@@ -1,0 +1,241 @@
+ * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f5f5f3;
+  color: #1a1a18;
+  min-height: 100vh;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.header {
+  background: #ffffff;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.15);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header h1 {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.header a {
+  font-size: 13px;
+  color: #5f5e5a;
+  text-decoration: none;
+  padding: 6px 12px;
+  border: 0.5px solid rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.header a:hover {
+  background: #f1efe8;
+}
+
+/* ── Filtros ─────────────────────────────────────────── */
+.filters {
+  padding: 1rem 1.5rem;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 0.5px solid rgba(0, 0, 0, 0.3);
+  background: #ffffff;
+  color: #5f5e5a;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.filters button:hover {
+  background: #f1efe8;
+  color: #1a1a18;
+}
+
+.filters button.active {
+  background: #e6f1fb;
+  color: #185fa5;
+  border-color: #378add;
+}
+
+/* ── Lista de ordens ─────────────────────────────────── */
+.ordens-list {
+  padding: 0 1.5rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+/* ── Card de ordem ───────────────────────────────────── */
+.ordem-card {
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  transition: border-color 0.15s;
+}
+
+.ordem-card:hover {
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
+.ordem-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.ordem-id {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ordem-date {
+  font-size: 12px;
+  color: #888780;
+  margin-top: 2px;
+}
+
+/* ── Badges de status ────────────────────────────────── */
+.status-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.status-badge.aguardando {
+  background: #faeeda;
+  color: #854f0b;
+}
+
+.status-badge.em-producao {
+  background: #e6f1fb;
+  color: #185fa5;
+}
+
+.status-badge.finalizado {
+  background: #eaf3de;
+  color: #3b6d11;
+}
+
+/* ── Corpo do card ───────────────────────────────────── */
+.ordem-body {
+  font-size: 13px;
+  color: #5f5e5a;
+}
+
+.ordem-body p {
+  margin-bottom: 4px;
+}
+
+.ordem-body p:last-child {
+  margin-bottom: 0;
+}
+
+.ordem-body strong {
+  color: #1a1a18;
+  font-weight: 500;
+}
+
+/* ── Estado vazio ────────────────────────────────────── */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #888780;
+  font-size: 14px;
+}
+
+/* ── Dark mode ───────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #1e1e1c;
+    color: #e8e6df;
+  }
+
+  .header {
+    background: #2c2c2a;
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .header a {
+    color: #b4b2a9;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+
+  .header a:hover {
+    background: #444441;
+  }
+
+  .filters button {
+    background: #2c2c2a;
+    color: #b4b2a9;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+
+  .filters button:hover {
+    background: #444441;
+    color: #e8e6df;
+  }
+
+  .filters button.active {
+    background: #0c447c;
+    color: #b5d4f4;
+    border-color: #378add;
+  }
+
+  .ordem-card {
+    background: #2c2c2a;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .ordem-card:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+
+  .ordem-date {
+    color: #888780;
+  }
+
+  .status-badge.aguardando {
+    background: #633806;
+    color: #fac775;
+  }
+
+  .status-badge.em-producao {
+    background: #0c447c;
+    color: #b5d4f4;
+  }
+
+  .status-badge.finalizado {
+    background: #27500a;
+    color: #c0dd97;
+  }
+
+  .ordem-body {
+    color: #b4b2a9;
+  }
+
+  .ordem-body strong {
+    color: #e8e6df;
+  }
+
+  .empty-state {
+    color: #888780;
+  }
+}
